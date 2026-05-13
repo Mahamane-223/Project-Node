@@ -1,11 +1,11 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 
 export const hashPassword = async (password) => {
     const hashedPassword = await bcrypt.hash(password, 10);
-    
     return hashedPassword;
-}
-export const comparePassword = async (password, passwordHash) => {
-    const isPwdValid = await bcrypt.compare(password, passwordHash);
+};
+
+export const comparePasswords = async (password, hashedPassword) => {
+    const isPwdValid = await bcrypt.compare(password, hashedPassword);
     return isPwdValid;
 };

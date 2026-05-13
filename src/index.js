@@ -1,31 +1,28 @@
 import 'dotenv/config';
-import express from 'express'
-import userRouter from './routes/usersRouter.js';
+import express from 'express';
 import morgan from 'morgan';
+import userRouter from './routes/userRouter.js';
 import authRouter from './routes/authRouter.js';
 import movieRouter from './routes/movieRouter.js';
-
-
-const PORT = 1111;
-
+import errorHandler from './middlewares/errorHandler.js';
+ 
+const PORT = 3000;
+ 
 const app = express();
-app.use(morgan('dev'));
 app.use(express.json());
-
-app.use('/api/auth', authRouter);
-app.use('/api', userRouter);
-app.use('/movies', movieRouter);
-app.use((error, req, res, next) => {
-  const status = error.status || 500;
-  const message = error.message || "Internal server error";
-  res.status(status).json({ message });
-});
-
-
+app.use(morgan('combined'));
+ 
 app.get('/', (req, res) => {
-  res.send('Oayo gozaimasu, welcome to the Manga API!');
-})
-
+res.json({ message: 'Chérie de MOI' });
+});
+ 
+app.use('/api/auth', authRouter);
+app.use('/api/users', userRouter);
+app.use('/api/movies', movieRouter);
+ 
+app.use(errorHandler);
+ 
 app.listen(PORT, () => {
-  console.log('Server is running on http://localhost:${PORT}')
-})
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
+ 
